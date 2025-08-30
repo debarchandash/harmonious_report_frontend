@@ -1,12 +1,15 @@
 import createPWA from 'next-pwa';
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {};
-
 const withPWA = createPWA({
   dest: 'public',
   register: true,
   skipWaiting: true,
 });
+
+const nextConfig = {
+  output: 'export', // Enable static export
+  // Optional: trailingSlash: true,
+  // Optional: distDir: 'dist',
+};
 
 export default withPWA(nextConfig);
